@@ -1,4 +1,4 @@
-name: Build SpearMace
+name: Build and Release
 
 on:
   push:
@@ -31,20 +31,24 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew build --no-daemon
 
+      - name: Read version
+        id: ver
+        run: echo "version=$(grep '^mod_version=' gradle.properties | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+
       - name: Upload Built Mod JAR to Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: SpearMace-1.21.11
-          path: build/libs/SpearMace-1.21.11.jar
+          name: SpareMaze-${{ steps.ver.outputs.version }}
+          path: build/libs/SpareMaze-${{ steps.ver.outputs.version }}.jar
 
-      - name: Automatically Publish to GitHub Releases
+      - name: Publish GitHub Release
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         with:
-          tag_name: v1.21.11
-          name: "SpearMace v1.21.11"
-          body: "Automated build of SpearMace-1.21.11.jar for Minecraft 1.21.11 (Fabric)."
-          files: build/libs/SpearMace-1.21.11.jar
-          prerelease: false
+          tag_name: v${{ steps.ver.outputs.version }}-build.${{ github.run_number }}
+          name: "Spare Maze v${{ steps.ver.outputs.version }} (build ${{ github.run_number }})"
+          body: "Spare Maze ${{ steps.ver.outputs.version }} for Minecraft 1.21.11 (Fabric). Requires Fabric API; Mod Menu optional."
+          files: build/libs/SpareMaze-${{ steps.ver.outputs.version }}.jar
+          make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

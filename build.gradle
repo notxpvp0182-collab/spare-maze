@@ -3,11 +3,11 @@ plugins {
     id 'maven-publish'
 }
 
-version = "1.21.11"
+version = project.mod_version
 group = project.maven_group
 
 base {
-    archivesName = "SpearMace"
+    archivesName = "SpareMaze"
 }
 
 repositories {

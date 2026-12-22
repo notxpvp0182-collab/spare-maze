@@ -3,13 +3,13 @@
   "id": "sparemaze",
   "version": "${version}",
   "name": "Spare Maze",
-  "description": "Lightweight vanilla-style combat utility mod with configurable Pearl Catching, Mace systems, Instant Slam and Spear Lunge.",
+  "description": "Pearl catching, mace switching, axe instant slam and spear lunge. Settings: Mod Menu or /sm.",
   "authors": [
     "Ahmed"
   ],
   "contact": {
-    "homepage": "https://github.com/ahmed/spare-maze",
-    "sources": "https://github.com/ahmed/spare-maze"
+    "homepage": "https://github.com/notxpvp0182-collab/spare-maze",
+    "sources": "https://github.com/notxpvp0182-collab/spare-maze"
   },
   "license": "MIT",
   "environment": "client",

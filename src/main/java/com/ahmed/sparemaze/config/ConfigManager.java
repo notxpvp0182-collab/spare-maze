@@ -15,7 +15,9 @@ import java.nio.file.Path;
 public final class ConfigManager {
     private static final Logger LOGGER = LoggerFactory.getLogger("SpareMaze-Config");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("sparemaze.json");
+    private static final Path CONFIG_DIR = FabricLoader.getInstance().getConfigDir().resolve("sparemaze");
+    private static final Path CONFIG_PATH = CONFIG_DIR.resolve("config.json");
+    private static final Path LEGACY_PATH = FabricLoader.getInstance().getConfigDir().resolve("sparemaze.json");
 
     private static SpareMazeConfig config = new SpareMazeConfig();
 
@@ -26,18 +28,22 @@ public final class ConfigManager {
     }
 
     public static void load() {
-        if (!Files.exists(CONFIG_PATH)) {
+        Path source = Files.exists(CONFIG_PATH) ? CONFIG_PATH : LEGACY_PATH;
+        if (!Files.exists(source)) {
             config = new SpareMazeConfig();
             save();
             return;
         }
-        try (Reader reader = Files.newBufferedReader(CONFIG_PATH)) {
+        try (Reader reader = Files.newBufferedReader(source)) {
             SpareMazeConfig loaded = GSON.fromJson(reader, SpareMazeConfig.class);
             if (loaded != null) {
                 config = loaded;
                 sanitizeConfig();
             } else {
                 config = new SpareMazeConfig();
+            }
+            if (source != CONFIG_PATH) {
+                save();
             }
         } catch (Exception e) {
             LOGGER.error("Failed to load Spare Maze config, restoring defaults", e);
@@ -48,7 +54,7 @@ public final class ConfigManager {
 
     public static void save() {
         try {
-            Files.createDirectories(CONFIG_PATH.getParent());
+            Files.createDirectories(CONFIG_DIR);
             try (Writer writer = Files.newBufferedWriter(CONFIG_PATH)) {
                 GSON.toJson(config, writer);
             }
@@ -67,5 +73,11 @@ public final class ConfigManager {
         if (config.mace == null) config.mace = new MaceConfig();
         if (config.axe == null) config.axe = new AxeConfig();
         if (config.spear == null) config.spear = new SpearConfig();
+        if (config.keybinds == null) config.keybinds = new java.util.LinkedHashMap<>();
+        if (config.configVersion < 2) {
+            // Old default forced the lunge to always return to hotbar slot 1; 0 = stay on the slot you were holding.
+            if (config.spear.preferredBaseSlot == 1) config.spear.preferredBaseSlot = 0;
+            config.configVersion = 2;
+        }
     }
 }

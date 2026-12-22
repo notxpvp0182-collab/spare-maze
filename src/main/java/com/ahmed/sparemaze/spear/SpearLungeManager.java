@@ -23,7 +23,7 @@ public class SpearLungeManager {
 
     public void trigger(MinecraftClient client) {
         SpearConfig cfg = ConfigManager.getConfig().spear;
-        if (!cfg.spearLungeEnabled || client.player == null || client.world == null || state != LungeState.IDLE) {
+        if (!cfg.spearLungeEnabled || client.player == null || client.world == null || state != LungeState.IDLE || slotManager.isHoldingOverride()) {
             return;
         }
 
@@ -46,14 +46,15 @@ public class SpearLungeManager {
             return;
         }
 
-        // ক্যাপচার করে রাখা যাতে কাজ শেষে এই নির্দিষ্ট স্লটেই ফিরে আসে
         slotManager.captureSpecificSlot(this.baseSlot);
-
-        // সরাসরি স্পেয়ার স্লটে সুইচ করা (আগে অন্য স্লটে অ্যাটাক করে কোল্ডডাউন নষ্ট করা যাবে না!)
         slotManager.switchToSlot(client, this.spearSlot);
 
-        // স্পেয়ার হাতে থাকা অবস্থায় Jab / Lunge ট্রিগার করা
-        InputManager.performSpearLungeJab(client);
+        boolean attacked = InputManager.performSpearLungeJab(client);
+        if (!attacked) {
+            // Click was rejected (attack cooldown): put the slot back right away instead of flickering.
+            slotManager.restoreOriginalSlot(client, true);
+            return;
+        }
 
         this.state = LungeState.RESTORING;
         this.stageTicks = 0;
@@ -62,9 +63,6 @@ public class SpearLungeManager {
     public void tick(MinecraftClient client) {
         if (state == LungeState.RESTORING) {
             stageTicks++;
-            if (stageTicks == 1 && client.player != null && HotbarUtils.getSelectedSlot(client) == this.spearSlot) {
-                // ১ টিক পর নিশ্চিত করা যাতে সার্ভার ও ক্লায়েন্টে লাঞ্জ ভেলোসিটি সম্পূর্ণ রেজিস্টার হয়
-            }
             if (stageTicks >= 2) {
                 slotManager.restoreOriginalSlot(client, ConfigManager.getConfig().spear.restorePreviousSlot);
                 state = LungeState.IDLE;
