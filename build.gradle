@@ -31,7 +31,7 @@ dependencies {
 
     // Disable Hand Swing: a separate Fabric mod (own id, own Mod Menu entry) nested inside this one JAR.
     include project(":disable-hand-swing")
-    modImplementation project(path: ":disable-hand-swing", configuration: "namedElements")
+    implementation project(path: ":disable-hand-swing", configuration: "namedElements")
 }
 
 processResources {
