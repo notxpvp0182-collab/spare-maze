@@ -3,7 +3,7 @@
   "id": "sparemaze",
   "version": "${version}",
   "name": "Spare Maze",
-  "description": "Pearl catching, mace switching, axe instant slam and spear lunge. Settings: Mod Menu or /sm.",
+  "description": "Pearl catching, mace switching, Stun Slam and Spear Lunge with configurable targeting and in-GUI keybinds. Settings: Mod Menu, /sm, /sp or /sparemaze.",
   "authors": [
     "Ahmed"
   ],

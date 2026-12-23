@@ -15,15 +15,22 @@ public class AdvancedScreen extends BaseSettingsScreen {
     protected void buildEntries() {
         SpareMazeConfig cfg = ConfigManager.getConfig();
 
-        addBooleanToggle("Debug Mode", () -> cfg.debugMode, val -> cfg.debugMode = val);
-        addBooleanToggle("Prediction Diagnostics", () -> cfg.predictionDiagnostics, val -> cfg.predictionDiagnostics = val);
-        addBooleanToggle("State Information", () -> cfg.stateInformation, val -> cfg.stateInformation = val);
-        addBooleanToggle("Safe Mode", () -> cfg.safeMode, val -> cfg.safeMode = val);
+        addHeader("General");
+        addBooleanToggle("Notifications", () -> cfg.notifications, val -> cfg.notifications = val);
 
-        addFullWidthButton(Text.literal("Emergency Reset All System States"), btn -> {
+        addHeader("Diagnostics");
+        addBooleanToggle("Debug Mode", () -> cfg.debugMode, val -> cfg.debugMode = val);
+        addBooleanToggle("State Information", () -> cfg.stateInformation, val -> cfg.stateInformation = val);
+
+        addHeader("Maintenance");
+        addButton(Text.literal("Emergency Reset Of All Module States"), btn -> {
             if (SpareMazeClient.getInstance() != null) {
                 SpareMazeClient.getInstance().resetAllSystems(this.client);
             }
+        });
+        addButton(Text.literal("Restore Default Settings (Keeps Keybinds)"), btn -> {
+            ConfigManager.restoreDefaults();
+            this.clearAndInit();
         });
     }
 }

@@ -28,7 +28,7 @@ public class SpareMazeClient implements ClientModInitializer {
 
     private final SlotManager slotManager = new SlotManager();
     private final RotationController rotationController = new RotationController();
-    private final TargetManager targetManager = new TargetManager();
+    private final TargetManager targetManager = new TargetManager(rotationController);
     private final PearlCatchingManager pearlCatchingManager = new PearlCatchingManager(slotManager, rotationController);
     private final MaceManager maceManager = new MaceManager(slotManager, targetManager);
     private final AxeManager axeManager = new AxeManager(slotManager, targetManager);
@@ -40,7 +40,7 @@ public class SpareMazeClient implements ClientModInitializer {
     public void onInitializeClient() {
         instance = this;
         ConfigManager.load();
-        KeybindManager.register();
+        KeybindManager.load();
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> SpareMazeCommand.register(dispatcher));
 
@@ -48,6 +48,7 @@ public class SpareMazeClient implements ClientModInitializer {
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             resetAllSystems(client);
+            KeybindManager.clearState();
         });
     }
 

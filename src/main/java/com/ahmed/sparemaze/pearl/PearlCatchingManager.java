@@ -49,7 +49,7 @@ public class PearlCatchingManager {
         slotManager.captureOriginalSlot(client);
 
         // যদি আগে থেকেই নিজের ছোড়া পার্ল বাতাসে থাকে, তাহলে নতুন পার্ল না ছুড়ে সেটাই ক্যাচ করবে
-        if (tracker.locateOwnActivePearl(client, cfg.maxTrackingRange)) {
+        if (cfg.autoPearlDetection && tracker.locateOwnActivePearl(client, cfg.maxTrackingRange)) {
             windChargeController.selectWindChargeSlot(client, slotManager);
             transitionTo(PearlCatchState.PREDICTING);
             handlePredictionAndFire(client, cfg);

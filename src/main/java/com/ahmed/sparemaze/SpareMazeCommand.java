@@ -8,7 +8,7 @@ import net.minecraft.client.MinecraftClient;
 
 /** Client-side commands that open the Spare Maze settings screen. */
 public final class SpareMazeCommand {
-    private static final String[] NAMES = {"sm", "sparemace", "sparemaze"};
+    private static final String[] NAMES = {"sm", "sp", "sparemaze", "sparemace"};
 
     private SpareMazeCommand() {}
 

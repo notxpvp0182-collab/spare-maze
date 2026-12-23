@@ -27,7 +27,7 @@ public class SpearLungeManager {
             return;
         }
 
-        if (!validateVanillaLungeConditions(client.player)) {
+        if (cfg.validateConditions && !validateVanillaLungeConditions(client.player)) {
             return;
         }
 
@@ -49,21 +49,35 @@ public class SpearLungeManager {
         slotManager.captureSpecificSlot(this.baseSlot);
         slotManager.switchToSlot(client, this.spearSlot);
 
+        this.stageTicks = 0;
+        if (cfg.switchDelayTicks > 0) {
+            this.state = LungeState.SWITCHING;
+            return;
+        }
+        jab(client);
+    }
+
+    private void jab(MinecraftClient client) {
         boolean attacked = InputManager.performSpearLungeJab(client);
         if (!attacked) {
             // Click was rejected (attack cooldown): put the slot back right away instead of flickering.
             slotManager.restoreOriginalSlot(client, true);
+            this.state = LungeState.IDLE;
             return;
         }
-
         this.state = LungeState.RESTORING;
         this.stageTicks = 0;
     }
 
     public void tick(MinecraftClient client) {
-        if (state == LungeState.RESTORING) {
+        SpearConfig cfg = ConfigManager.getConfig().spear;
+        if (state == LungeState.SWITCHING) {
+            if (++stageTicks >= cfg.switchDelayTicks) {
+                jab(client);
+            }
+        } else if (state == LungeState.RESTORING) {
             stageTicks++;
-            if (stageTicks >= 2) {
+            if (stageTicks >= cfg.restoreDelayTicks) {
                 slotManager.restoreOriginalSlot(client, ConfigManager.getConfig().spear.restorePreviousSlot);
                 state = LungeState.IDLE;
                 stageTicks = 0;
@@ -72,6 +86,9 @@ public class SpearLungeManager {
     }
 
     private int resolveSpearSlot(MinecraftClient client, SpearConfig cfg) {
+        if (!cfg.automaticSpearDetection && !(cfg.preferredSpearSlot >= 1 && cfg.preferredSpearSlot <= 9)) {
+            return -1;
+        }
         if (cfg.preferredSpearSlot >= 1 && cfg.preferredSpearSlot <= 9) {
             int configuredIndex = cfg.preferredSpearSlot - 1;
             if (client.player != null) {
@@ -80,6 +97,9 @@ public class SpearLungeManager {
                     return configuredIndex;
                 }
             }
+        }
+        if (!cfg.automaticSpearDetection) {
+            return -1;
         }
         if (cfg.requireLungeEnchantment) {
             int enchantedSlot = HotbarUtils.findItemInHotbar(
