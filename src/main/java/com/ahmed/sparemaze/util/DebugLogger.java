@@ -32,7 +32,7 @@ public final class DebugLogger {
 
     public static void notifyPlayer(MinecraftClient client, String message) {
         if (client.player != null && ConfigManager.getConfig().notifications) {
-            client.player.sendMessage(Text.literal("[Spare Maze] " + message), true);
+            client.player.sendMessage(Text.literal("[Spare Mace] " + message), true);
         }
     }
 

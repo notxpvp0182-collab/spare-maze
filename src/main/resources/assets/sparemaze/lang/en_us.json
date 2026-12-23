@@ -1,16 +1,10 @@
 {
-  "key.category.sparemaze.main": "Spare Maze",
-  "category.sparemaze.main": "Spare Maze",
-  "key.sparemaze.pearl_catching": "Pearl Catching",
-  "key.sparemaze.sword_mace": "Sword -> Mace",
-  "key.sparemaze.axe_mace": "Axe -> Mace",
-  "key.sparemaze.spear_mace": "Spear -> Mace",
-  "key.sparemaze.spear_lunge": "Spear Lunge",
-  "screen.sparemaze.title": "Spare Maze",
+  "screen.sparemaze.title": "Spare Mace",
   "screen.sparemaze.pearl": "Pearl Catching",
-  "screen.sparemaze.mace": "Mace Systems",
-  "screen.sparemaze.axe": "Axe & Instant Slam",
+  "screen.sparemaze.mace": "Mace Switching",
+  "screen.sparemaze.axe": "Stun Slam",
   "screen.sparemaze.spear": "Spear Lunge",
+  "screen.sparemaze.targeting": "Targeting",
   "screen.sparemaze.controls": "Keybinds",
-  "screen.sparemaze.advanced": "Advanced"
+  "screen.sparemaze.advanced": "General & Advanced"
 }

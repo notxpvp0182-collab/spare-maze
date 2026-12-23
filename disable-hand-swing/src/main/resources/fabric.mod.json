@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "disablehandswing",
+  "version": "${version}",
+  "name": "Disable Hand Swing",
+  "description": "Keeps your hands and held items steady while you turn the camera. Normal item, mining, placing and eating animations are untouched.",
+  "authors": [
+    "Ahmed"
+  ],
+  "contact": {
+    "homepage": "https://github.com/notxpvp0182-collab/spare-maze",
+    "sources": "https://github.com/notxpvp0182-collab/spare-maze"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.ahmed.disablehandswing.DisableHandSwingClient"
+    ],
+    "modmenu": [
+      "com.ahmed.disablehandswing.DisableHandSwingModMenu"
+    ]
+  },
+  "mixins": [
+    "disablehandswing.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  },
+  "recommends": {
+    "modmenu": "*"
+  }
+}

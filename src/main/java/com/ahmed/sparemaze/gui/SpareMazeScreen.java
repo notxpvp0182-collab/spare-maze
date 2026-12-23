@@ -5,6 +5,7 @@ import com.ahmed.sparemaze.config.SpareMazeConfig;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 
+/** Main Spare Mace hub. Opened from Mod Menu or with /sp and /sparemace. */
 public class SpareMazeScreen extends BaseSettingsScreen {
     public SpareMazeScreen(Screen parent) {
         super(Text.translatable("screen.sparemaze.title"), parent);
@@ -14,33 +15,19 @@ public class SpareMazeScreen extends BaseSettingsScreen {
     protected void buildEntries() {
         SpareMazeConfig cfg = ConfigManager.getConfig();
 
-        addBooleanToggle("Master Enable", () -> cfg.masterEnable, val -> cfg.masterEnable = val);
-        addBooleanToggle("Notifications", () -> cfg.notifications, val -> cfg.notifications = val);
+        addBooleanToggle("Spare Mace", () -> cfg.masterEnable, val -> cfg.masterEnable = val);
 
-        addPairButtons(
-            Text.literal("Pearl Catching..."),
-            btn -> this.client.setScreen(new PearlScreen(this)),
-            Text.literal("Mace Systems..."),
-            btn -> this.client.setScreen(new MaceScreen(this))
-        );
+        addHeader("Combat Modules");
+        addPairButtons(Text.literal("Mace Switching..."), btn -> this.client.setScreen(new MaceScreen(this)),
+            Text.literal("Stun Slam..."), btn -> this.client.setScreen(new AxeScreen(this)));
+        addPairButtons(Text.literal("Spear Lunge..."), btn -> this.client.setScreen(new SpearScreen(this)),
+            Text.literal("Pearl Catching..."), btn -> this.client.setScreen(new PearlScreen(this)));
 
-        addPairButtons(
-            Text.literal("Axe Systems..."),
-            btn -> this.client.setScreen(new AxeScreen(this)),
-            Text.literal("Spear Systems..."),
-            btn -> this.client.setScreen(new SpearScreen(this))
-        );
+        addHeader("Targeting & Controls");
+        addPairButtons(Text.literal("Targeting..."), btn -> this.client.setScreen(new TargetingScreen(this)),
+            Text.literal("Keybinds..."), btn -> this.client.setScreen(new ControlsScreen(this)));
 
-        addPairButtons(
-            Text.literal("Controls..."),
-            btn -> this.client.setScreen(new ControlsScreen(this)),
-            Text.literal("Advanced..."),
-            btn -> this.client.setScreen(new AdvancedScreen(this))
-        );
-
-        addFullWidthButton(Text.literal("Restore Default Configuration"), btn -> {
-            ConfigManager.restoreDefaults();
-            this.clearAndInit();
-        });
+        addHeader("General");
+        addButton(Text.literal("General & Advanced..."), btn -> this.client.setScreen(new AdvancedScreen(this)));
     }
 }
