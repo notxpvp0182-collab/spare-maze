@@ -9,6 +9,5 @@ pluginManagement {
     }
 }
 
-rootProject.name = 'spare-mace'
+rootProject.name = 'spare-maze'
 
-include 'disable-hand-swing'

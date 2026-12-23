@@ -6,9 +6,9 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.MinecraftClient;
 
-/** Client-side commands that open the Spare Mace settings screen. */
+/** Client-side commands that open the Spare Maze settings screen. */
 public final class SpareMazeCommand {
-    private static final String[] NAMES = {"sp", "sparemace"};
+    private static final String[] NAMES = {"sm", "sp", "sparemaze", "sparemace"};
 
     private SpareMazeCommand() {}
 

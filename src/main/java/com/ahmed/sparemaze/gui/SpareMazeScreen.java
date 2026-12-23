@@ -5,7 +5,7 @@ import com.ahmed.sparemaze.config.SpareMazeConfig;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 
-/** Main Spare Mace hub. Opened from Mod Menu or with /sp and /sparemace. */
+/** Main Spare Maze hub. Opened from Mod Menu or with /sp and /sparemace. */
 public class SpareMazeScreen extends BaseSettingsScreen {
     public SpareMazeScreen(Screen parent) {
         super(Text.translatable("screen.sparemaze.title"), parent);
@@ -15,7 +15,7 @@ public class SpareMazeScreen extends BaseSettingsScreen {
     protected void buildEntries() {
         SpareMazeConfig cfg = ConfigManager.getConfig();
 
-        addBooleanToggle("Spare Mace", () -> cfg.masterEnable, val -> cfg.masterEnable = val);
+        addBooleanToggle("Spare Maze", () -> cfg.masterEnable, val -> cfg.masterEnable = val);
 
         addHeader("Combat Modules");
         addPairButtons(Text.literal("Mace Switching..."), btn -> this.client.setScreen(new MaceScreen(this)),

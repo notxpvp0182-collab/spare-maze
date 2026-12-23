@@ -7,7 +7,7 @@ version = project.mod_version
 group = project.maven_group
 
 base {
-    archivesName = "SpareMace"
+    archivesName = "SpareMaze"
 }
 
 repositories {
@@ -28,10 +28,6 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
     modImplementation "com.terraformersmc:modmenu:${project.modmenu_version}"
-
-    // Disable Hand Swing: a separate Fabric mod (own id, own Mod Menu entry) nested inside this one JAR.
-    include project(":disable-hand-swing")
-    implementation project(path: ":disable-hand-swing", configuration: "namedElements")
 }
 
 processResources {

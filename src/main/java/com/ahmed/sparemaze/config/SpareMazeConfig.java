@@ -3,7 +3,7 @@ package com.ahmed.sparemaze.config;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** In-memory view of everything stored in the ".Spare Mace" folder. */
+/** In-memory view of everything stored in the ".Spare Maze" folder. */
 public class SpareMazeConfig {
     public static final int CURRENT_VERSION = 3;
 

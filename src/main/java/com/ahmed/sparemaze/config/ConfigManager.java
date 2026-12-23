@@ -20,15 +20,15 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 /**
- * Spare Mace keeps all of its data in {@code <game dir>/.Spare Mace/}, split over four files:
+ * Spare Maze keeps all of its data in {@code <game dir>/.Spare Maze/}, split over four files:
  * config.json, keybinds.json, modules.json and settings.json. Missing files are created, corrupt
- * files are moved to *.bak and replaced by defaults. Nothing here touches Disable Hand Swing.
+ * files are moved to *.bak and replaced by defaults.
  */
 public final class ConfigManager {
-    private static final Logger LOGGER = LoggerFactory.getLogger("SpareMace-Config");
+    private static final Logger LOGGER = LoggerFactory.getLogger("SpareMaze-Config");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
-    private static final Path DIR = FabricLoader.getInstance().getGameDir().resolve(".Spare Mace");
+    private static final Path DIR = FabricLoader.getInstance().getGameDir().resolve(".Spare Maze");
     private static final Path GENERAL = DIR.resolve("config.json");
     private static final Path KEYBINDS = DIR.resolve("keybinds.json");
     private static final Path MODULES = DIR.resolve("modules.json");
@@ -136,7 +136,7 @@ public final class ConfigManager {
             settings.stateInformation = config.stateInformation;
             write(SETTINGS, settings);
         } catch (IOException e) {
-            LOGGER.error("Failed to save Spare Mace config", e);
+            LOGGER.error("Failed to save Spare Maze config", e);
         }
     }
 

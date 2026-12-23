@@ -5,7 +5,7 @@ import com.ahmed.sparemaze.controls.KeybindManager.Action;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 
-/** Every Spare Mace keybind in one place. Click a key, then press a key or mouse button. */
+/** Every Spare Maze keybind in one place. Click a key, then press a key or mouse button. */
 public class ControlsScreen extends BaseSettingsScreen {
     public ControlsScreen(Screen parent) {
         super(Text.translatable("screen.sparemaze.controls"), parent);

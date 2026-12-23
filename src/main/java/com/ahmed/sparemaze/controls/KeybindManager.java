@@ -14,8 +14,8 @@ import java.util.EnumMap;
 import java.util.Map;
 
 /**
- * Spare Mace keybinds are completely separate from Minecraft's Controls screen. Keys are stored in
- * .Spare Mace/keybinds.json and polled straight from GLFW once per rendered frame, so no vanilla
+ * Spare Maze keybinds are completely separate from Minecraft's Controls screen. Keys are stored in
+ * .Spare Maze/keybinds.json and polled straight from GLFW once per rendered frame, so no vanilla
  * or third-party KeyBinding is ever registered, replaced or swallowed by this mod.
  */
 public final class KeybindManager {
@@ -93,7 +93,7 @@ public final class KeybindManager {
         ConfigManager.save();
     }
 
-    /** True if another Spare Mace action or any vanilla / other-mod keybind uses the same key. */
+    /** True if another Spare Maze action or any vanilla / other-mod keybind uses the same key. */
     public static boolean hasConflict(MinecraftClient client, Action action) {
         if (!isBound(action)) {
             return false;

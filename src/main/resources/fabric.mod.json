@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "sparemaze",
   "version": "${version}",
-  "name": "Spare Mace",
-  "description": "Pearl catching, mace switching, Stun Slam and Spear Lunge with configurable targeting and in-GUI keybinds. Settings: Mod Menu, /sp or /sparemace. Bundles Disable Hand Swing.",
+  "name": "Spare Maze",
+  "description": "Pearl catching, mace switching, Stun Slam and Spear Lunge with configurable targeting and in-GUI keybinds. Settings: Mod Menu, /sm, /sp or /sparemaze.",
   "authors": [
     "Ahmed"
   ],
