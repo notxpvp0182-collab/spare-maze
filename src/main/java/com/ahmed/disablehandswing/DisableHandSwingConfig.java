@@ -13,7 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
-/** Stored in .minecraft/config/disable-hand-swing.json. Shares nothing with Spare Mace. */
+/** Stored in .minecraft/config/disable-hand-swing.json.  */
 public final class DisableHandSwingConfig {
     private static final Logger LOGGER = LoggerFactory.getLogger("DisableHandSwing");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "sparemaze",
+  "id": "disablehandswing",
   "version": "${version}",
-  "name": "Spare Mace",
-  "description": "Pearl catching, mace switching, Stun Slam and Spear Lunge with configurable targeting and in-GUI keybinds. Settings: Mod Menu, /sp or /sparemace. Bundles Disable Hand Swing.",
+  "name": "Disable Hand Swing",
+  "description": "Keeps your hands and held items steady while you turn the camera. Normal item, mining, placing and eating animations are untouched.",
   "authors": [
     "Ahmed"
   ],
@@ -15,20 +15,19 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "com.ahmed.sparemaze.SpareMazeClient"
+      "com.ahmed.disablehandswing.DisableHandSwingClient"
     ],
     "modmenu": [
-      "com.ahmed.sparemaze.SpareMazeModMenu"
+      "com.ahmed.disablehandswing.DisableHandSwingModMenu"
     ]
   },
   "mixins": [
-    "sparemaze.mixins.json"
+    "disablehandswing.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.18.1",
     "minecraft": "~1.21.11",
-    "java": ">=21",
-    "fabric-api": "*"
+    "java": ">=21"
   },
   "recommends": {
     "modmenu": "*"
